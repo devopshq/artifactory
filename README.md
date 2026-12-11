@@ -985,7 +985,7 @@ package = repo / "my_package" / "my_artifact.tar.gz"
 repo = artifactory_.find_repository("pypi.all")
 
 # Will generate and perform AQL query for getting artifacts by path or name
-for artifacts in repo["my_package"]:
+for artifact in repo["my_package"]:
     print(artifact)
     print(artifact.properties)
 
@@ -999,7 +999,7 @@ for artifacts in repo["my_package"]:
 # ...
 
 # Using partial match
-for artifacts in repo["my_pack*"]:
+for artifact in repo["my_pack*"]:
     print(artifact)
     print(artifact.properties)
 
@@ -1021,7 +1021,7 @@ Some types of repositories support specific ways of searching artifacts.
     repo = artifactory_.find_repository("pypi.all")
 
     # Get artifacts by package name
-    for artifacts in repo["my_package"]:
+    for artifact in repo["my_package"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1035,7 +1035,7 @@ Some types of repositories support specific ways of searching artifacts.
     # ...
 
     # Get artifacts by specific version
-    for artifacts in repo["my_package==1.0.0"]:
+    for artifact in repo["my_package==1.0.0"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1044,7 +1044,7 @@ Some types of repositories support specific ways of searching artifacts.
     # {"pypi.name": ["my_package"], "pypy_version": ["1.0.0"], ...}
 
     # Using other pip operators (result should be additionaly checked!)
-    for artifacts in repo["my_package!=1.0.0"]:
+    for artifact in repo["my_package!=1.0.0"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1058,7 +1058,7 @@ Some types of repositories support specific ways of searching artifacts.
 
     # In case of using > or < operators, the result should be additionaly checked
     # because Artifactory compares strings, not versions
-    for artifacts in repo["my_package>=1.0.0"]:
+    for artifact in repo["my_package>=1.0.0"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1077,7 +1077,7 @@ Some types of repositories support specific ways of searching artifacts.
     repo = artifactory_.find_repository("docker.all")
 
     # Get artifacts by image name
-    for artifacts in repo["my_image"]:
+    for artifact in repo["my_image"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1091,7 +1091,7 @@ Some types of repositories support specific ways of searching artifacts.
     # ...
 
     # Get artifacts by specific version
-    for artifacts in repo["my_image:1.0.0"]:
+    for artifact in repo["my_image:1.0.0"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1100,7 +1100,7 @@ Some types of repositories support specific ways of searching artifacts.
     # {"docker.repoName": ["my_image"], "docker.manifest": ["1.0.0"], ...}
     # ...
 
-    for artifacts in repo["my_image:latest"]:
+    for artifact in repo["my_image:latest"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1110,13 +1110,13 @@ Some types of repositories support specific ways of searching artifacts.
     # ...
 
     # Partial search
-    for artifacts in repo["my_package:*dev*"]:
+    for artifact in repo["my_image:*dev*"]:
         print(artifact)
         print(artifact.properties)
     # http://my.artifactory.com/artifactory/docker.all/my_image/dev/manifest.json
-    # {"pypi.name": ["my_package"], "pypy_version": ["dev"]}
+    # {"docker.repoName": ["my_image"], "docker.manifest": ["dev"]}
     # http://my.artifactory.com/artifactory/docker.all/my_image/1.0.1-dev5/manifest.json
-    # {"pypi.name": ["my_package"], "pypy_version": ["1.0.1-dev5"]}
+    # {"docker.repoName": ["my_image"], "docker.manifest": ["1.0.1-dev5"]}
     # ...
     ```
 
@@ -1127,7 +1127,7 @@ Some types of repositories support specific ways of searching artifacts.
     repo = artifactory_.find_repository("maven.all")
 
     # Get artifacts by group name
-    for artifacts in repo["my.group"]:
+    for artifact in repo["my.group"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1138,7 +1138,7 @@ Some types of repositories support specific ways of searching artifacts.
     # ...
 
     # Get artifacts by group and package name
-    for artifacts in repo["my.group:package"]:
+    for artifact in repo["my.group:package"]:
         print(artifact)
         print(artifact.properties)
 
@@ -1154,7 +1154,7 @@ Some types of repositories support specific ways of searching artifacts.
     # ...
 
     # Get artifacts by group, package name and version
-    for artifacts in repo["my.group:package:1.0.0"]:
+    for artifact in repo["my.group:package:1.0.0"]:
         print(artifact)
         print(artifact.properties)
 
