@@ -26,7 +26,7 @@ def pytest_collection_modifyitems(items):
         if not hasattr(item, "module"):  # e.g.: DoctestTextfile
             continue
         module_path = os.path.relpath(
-            item.module.__file__, os.path.commonprefix([__file__, item.module.__file__])
+            item.module.__file__, os.path.commonpath([__file__, item.module.__file__])
         )
         module_root_dir = module_path.split(os.pathsep)[0]
         if module_root_dir.startswith("integration"):
